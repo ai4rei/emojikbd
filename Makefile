@@ -7,11 +7,11 @@ AR = lib
 LD = link
 
 DEFINES = \
-    -D_CRT_SECURE_NO_WARNINGS \
-    -D_UNICODE \
-    -D_WIN32_WINDOWS=0x0410 \
-    -DSQLITE_CUSTOM_INCLUDE=../../sqlt3shm.h \
-    -DUNICODE
+	-D_CRT_SECURE_NO_WARNINGS \
+	-D_UNICODE \
+	-D_WIN32_WINDOWS=0x0410 \
+	-DSQLITE_CUSTOM_INCLUDE=../../sqlt3shm.h \
+	-DUNICODE
 CFLAGS = -nologo @$(SNIPPETS)/build-release-default.build -MT -I$(SNIPPETS) -Fo$(OBJ)/ $(DEFINES) $(CFLAGS)
 CPPFLAGS = $(CFLAGS) -EHsc $(CPPFLAGS)
 RCFLAGS = -I$(SNIPPETS) $(RCFLAGS)
