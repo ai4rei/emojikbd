@@ -47,7 +47,7 @@ Other category are code points that aren't individually found in the standard da
 
 After starting, you can either find an emoji by one keyword or scroll through the list of all emoji. You can also search emoji to find out what *that box character* actually is.
 
-Mousing over the emoji list will display the label/description of the emoji (though this is slighly bugged).
+Mousing over the emoji list will display the label/description of the emoji.
 
 Double clicking an emoji or selecting it and pressing `Copy` button will copy that emoji into clipboard.
 

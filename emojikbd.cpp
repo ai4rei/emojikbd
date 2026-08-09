@@ -42,6 +42,8 @@ protected:
     HANDLE m_hSideLoadFont;
     HFONT m_hUIFont;
     HFONT m_hEmojiFont;
+    WNDPROC m_lpfnEmojiListWndProc;
+    LPARAM m_lLastEmojiListPopPos;
 
     IEmojiData* m_pData;
     UINT* m_auDisplaySet;
@@ -57,6 +59,11 @@ protected:
         AssertHere(uLength==static_cast< INT >(uLength));
 
         return static_cast< INT >(uLength);
+    }
+
+    static CSelf* __WDECL GetExtraData(HWND hWnd)
+    {
+        return static_cast< CSelf* >(CSuper::GetExtraData(hWnd));
     }
 
     INT GetDeviceCapsForWindow(HWND const hWnd, INT const nIndex) const
@@ -258,6 +265,62 @@ protected:
         SetWindowText(GetDlgItem(hWnd, IDC_BTN_COPY), _T("Copy"));
     }
 
+    LRESULT CALLBACK EmojiListOnMsg(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
+    {
+        WNDPROC const lpfnEmojiListWndProc = m_lpfnEmojiListWndProc;
+
+        switch(uMsg)
+        {
+        case WM_NCDESTROY:
+            SubclassWindow(hWnd, lpfnEmojiListWndProc);
+            break;
+        case WM_LBUTTONDOWN:
+        case WM_LBUTTONUP:
+        case WM_MBUTTONDOWN:
+        case WM_MBUTTONUP:
+        case WM_MOUSEMOVE:
+        case WM_NCMOUSEMOVE:
+        case WM_RBUTTONDOWN:
+        case WM_RBUTTONUP:
+            {
+                MSG Msg = { 0 };
+
+                Msg.hwnd = hWnd;
+                Msg.message = uMsg;
+                Msg.wParam = wParam;
+                Msg.lParam = lParam;
+                Msg.time = GetTickCount();
+                GetCursorPos(&Msg.pt);
+
+                if(uMsg==WM_MOUSEMOVE)
+                {
+                    if(m_lLastEmojiListPopPos!=lParam)
+                    {
+                        m_lLastEmojiListPopPos = lParam;
+                        SNDMSG(m_hWndTT, TTM_POP, 0, 0);
+                    }
+                }
+
+                SNDMSG(m_hWndTT, TTM_RELAYEVENT, 0, reinterpret_cast< LPARAM >(&Msg));
+            }
+            break;
+        }
+
+        return CallWindowProc(lpfnEmojiListWndProc, hWnd, uMsg, wParam, lParam);
+    }
+
+    static LRESULT CALLBACK EmojiListOnMsgCB(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
+    {
+        CSelf* pThis = GetExtraData(GetParent(hWnd));
+
+        if(pThis!=NULL)
+        {
+            return pThis->EmojiListOnMsg(hWnd, uMsg, wParam, lParam);
+        }
+
+        return ::DefWindowProc(hWnd, uMsg, wParam, lParam);
+    }
+
     VOID CopyCurrentEmoji(HWND const hWnd)
     {
         bool bSuccess = false;
@@ -420,10 +483,11 @@ protected:
 
         TOOLINFO Ti = { sizeof(Ti) };
 
-        Ti.uFlags = TTF_SUBCLASS|TTF_IDISHWND;
+        Ti.uFlags = TTF_IDISHWND;
         Ti.hwnd = hWnd;
         Ti.uId = reinterpret_cast< UINT_PTR >(GetEmojiList(hWnd));
         Ti.lpszText = LPSTR_TEXTCALLBACK;
+        m_lpfnEmojiListWndProc = SubclassWindow(GetEmojiList(hWnd), &CSelf::EmojiListOnMsgCB);
         Tooltip_AddTool(m_hWndTT, &Ti);
         Tooltip_SetMaxTipWidth(m_hWndTT, rcWnd.right-rcWnd.left);
         Tooltip_Activate(m_hWndTT, TRUE);
@@ -645,6 +709,8 @@ public:
         , m_hSideLoadFont(NULL)
         , m_hUIFont(NULL)
         , m_hEmojiFont(NULL)
+        , m_lpfnEmojiListWndProc(NULL)
+        , m_lLastEmojiListPopPos(0)
         , m_pData(NULL)
         , m_auDisplaySet(NULL)
         , m_uDisplayCount(0U)
