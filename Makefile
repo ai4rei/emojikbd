@@ -12,7 +12,10 @@ DEFINES = \
     -DUNICODE
 CFLAGS = -nologo @$(SNIPPETS)/build-release-default.build -I$(SNIPPETS) -Fo$(OBJ)/ $(DEFINES) $(CFLAGS)
 CPPFLAGS = $(CFLAGS) $(CPPFLAGS)
-RCFLAGS = -nologo -I$(SNIPPETS) $(RCFLAGS)
+RCFLAGS = -I$(SNIPPETS) $(RCFLAGS)
+!IF [$(RC) -nologo -? > NUL]==0
+RCFLAGS = -nologo $(RCFLAGS)
+!ENDIF
 LDFLAGS = -nologo -opt:ref -subsystem:windows,5.1 $(LDFLAGS)
 LIBS = user32.lib usp10.lib gdi32.lib ole32.lib comctl32.lib $(LIBS)
 
