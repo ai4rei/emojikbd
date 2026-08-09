@@ -16,7 +16,12 @@ RCFLAGS = -I$(SNIPPETS) $(RCFLAGS)
 !IF [$(RC) -nologo -? > NUL]==0
 RCFLAGS = -nologo $(RCFLAGS)
 !ENDIF
-LDFLAGS = -nologo -opt:ref -subsystem:windows,5.1 $(LDFLAGS)
+!IF [$(CC) -nologo -Zs iswin64.c > NUL]==0
+LDFLAGS = -subsystem:windows,5.1 $(LDFLAGS)
+!ELSE
+LDFLAGS = -subsystem:windows,5.0 $(LDFLAGS)
+!ENDIF
+LDFLAGS = -nologo -opt:ref $(LDFLAGS)
 LIBS = user32.lib usp10.lib gdi32.lib ole32.lib comctl32.lib $(LIBS)
 
 all : $(OBJ) emojikbd.exe
