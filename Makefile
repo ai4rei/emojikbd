@@ -51,7 +51,9 @@ emojikbd.exe : \
 	$(LD) $(LDFLAGS) -out:$@ $** $(LIBS)
 
 $(OBJ)/snippets.lib : \
+!IFNDEF WIN64
 	$(OBJ)/_scookie.obj \
+!ENDIF
 	$(OBJ)/bvcstr.obj \
 	$(OBJ)/bvfont.obj \
 	$(OBJ)/bvwide.obj \
