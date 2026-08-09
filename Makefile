@@ -39,6 +39,8 @@ all : $(OBJ) emojikbd.exe
 clean :
 	del $(OBJ)\*.obj
 	del $(OBJ)\*.lib
+	del $(OBJ)\*.res
+	del emojikbd.exe
 
 $(OBJ) :
 	if not exist $(OBJ)\NUL mkdir $(OBJ)
