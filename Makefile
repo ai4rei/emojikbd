@@ -9,9 +9,11 @@ LD = link
 DEFINES = \
     -D_CRT_SECURE_NO_WARNINGS \
     -D_UNICODE \
+    -D_WIN32_WINDOWS=0x0410 \
+    -DSQLITE_CUSTOM_INCLUDE=../../sqlt3shm.h \
     -DUNICODE
-CFLAGS = -nologo @$(SNIPPETS)/build-release-default.build -I$(SNIPPETS) -Fo$(OBJ)/ $(DEFINES) $(CFLAGS)
-CPPFLAGS = $(CFLAGS) $(CPPFLAGS)
+CFLAGS = -nologo @$(SNIPPETS)/build-release-default.build -MT -I$(SNIPPETS) -Fo$(OBJ)/ $(DEFINES) $(CFLAGS)
+CPPFLAGS = $(CFLAGS) -EHsc $(CPPFLAGS)
 RCFLAGS = -I$(SNIPPETS) $(RCFLAGS)
 !IF [$(RC) -nologo -? > NUL]==0
 RCFLAGS = -nologo $(RCFLAGS)
@@ -19,10 +21,10 @@ RCFLAGS = -nologo $(RCFLAGS)
 !IF [$(CC) -nologo -Zs iswin64.c > NUL]==0
 LDFLAGS = -subsystem:windows,5.1 $(LDFLAGS)
 !ELSE
-LDFLAGS = -subsystem:windows,5.0 $(LDFLAGS)
+LDFLAGS = -subsystem:windows,4.10 -nodefaultlib:kernel32.lib unicows.lib
 !ENDIF
 LDFLAGS = -nologo -opt:ref $(LDFLAGS)
-LIBS = user32.lib usp10.lib gdi32.lib ole32.lib comctl32.lib $(LIBS)
+LIBS = kernel32.lib user32.lib usp10.lib gdi32.lib ole32.lib comctl32.lib $(LIBS)
 
 all : $(OBJ) emojikbd.exe
 
