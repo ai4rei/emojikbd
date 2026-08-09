@@ -11,8 +11,7 @@ Emoji are rendered monochrome, color support is not considered at the moment (be
 
 ## System Requirements
 
-- Windows XP (32-bit, ix86), Windows XP Professional x64 Edition (64-bit, amd64) or newer
-  - Windows 95/98/ME with IE5+ and Windows 2000 are considered in future releases
+- Windows 98 (with IE5+) or Windows 2000 or newer (32-bit, ix86), Windows XP Professional x64 Edition or newer (64-bit, amd64)
 - Font: *Segoe UI Symbol*, *Segoe UI Emoji* or *Noto Emoji*
 
 ## Installation
