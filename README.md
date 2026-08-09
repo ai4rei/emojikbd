@@ -7,7 +7,7 @@ Emoji picker for legacy Windows systems that are capable of displaying (some) em
 
 Why is it called a keyboard? Originally it was meant to be capable of inserting emoji directly into other applications (like on-screen keyboard), but this functionality has been abandoned during developement.
 
-Emoji are rendered monochrome, color support is not considered at the moment (because D2D/DirectWrite is a pain). It also currently has no application icon.
+Emoji are rendered monochrome, color support is not considered at the moment (because D2D/DirectWrite is a pain).
 
 ## System Requirements
 
