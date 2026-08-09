@@ -6,6 +6,10 @@ SNIPPETS = ../snippets
 AR = lib
 LD = link
 
+!IF [$(CC) -nologo -Zs iswin64.c > NUL]==0
+WIN64 = 1
+!ENDIF
+
 DEFINES = \
 	-D_CRT_SECURE_NO_WARNINGS \
 	-D_UNICODE \
@@ -18,13 +22,16 @@ RCFLAGS = -I$(SNIPPETS) $(RCFLAGS)
 !IF [$(RC) -nologo -? > NUL]==0
 RCFLAGS = -nologo $(RCFLAGS)
 !ENDIF
-!IF [$(CC) -nologo -Zs iswin64.c > NUL]==0
+!IFDEF WIN64
 LDFLAGS = -subsystem:windows,5.2 $(LDFLAGS)
 !ELSE
-LDFLAGS = -subsystem:windows,4.10 -nodefaultlib:kernel32.lib unicows.lib
+LDFLAGS = -subsystem:windows,4.10 $(LDFLAGS)
 !ENDIF
 LDFLAGS = -nologo -opt:ref $(LDFLAGS)
-LIBS = kernel32.lib user32.lib usp10.lib gdi32.lib ole32.lib comctl32.lib $(LIBS)
+!IFNDEF WIN64
+LIBS = -nod:kernel32.lib -nod:user32.lib -nod:gdi32.lib unicows.lib$(LIBS)
+!ENDIF
+LIBS = $(LIBS) usp10.lib ole32.lib comctl32.lib kernel32.lib user32.lib gdi32.lib
 
 all : $(OBJ) emojikbd.exe
 
