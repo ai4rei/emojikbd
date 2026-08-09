@@ -6,7 +6,11 @@ SNIPPETS = ../snippets
 AR = lib
 LD = link
 
-CFLAGS = -nologo @$(SNIPPETS)/build-release-default.build -I$(SNIPPETS) -Fo$(OBJ)/ -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -DUNICODE $(CFLAGS)
+DEFINES = \
+    -D_CRT_SECURE_NO_WARNINGS \
+    -D_UNICODE \
+    -DUNICODE
+CFLAGS = -nologo @$(SNIPPETS)/build-release-default.build -I$(SNIPPETS) -Fo$(OBJ)/ $(DEFINES) $(CFLAGS)
 CPPFLAGS = $(CFLAGS) $(CPPFLAGS)
 RCFLAGS = -nologo -I$(SNIPPETS) $(RCFLAGS)
 LDFLAGS = -nologo -opt:ref -subsystem:windows,5.1 $(LDFLAGS)
