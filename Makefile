@@ -3,10 +3,13 @@ OBJ = obj
 OBJ_EXT = .obj
 SNIPPETS = ../snippets
 
+AR = lib
+LD = link
+
 CFLAGS = -nologo @$(SNIPPETS)/build-release-default.build -I$(SNIPPETS) -Fo$(OBJ)/ -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -DUNICODE $(CFLAGS)
 CPPFLAGS = $(CFLAGS) $(CPPFLAGS)
 RCFLAGS = -nologo -I$(SNIPPETS) $(RCFLAGS)
-LFLAGS = -nologo -opt:ref -subsystem:windows,5.1 $(LFLAGS)
+LDFLAGS = -nologo -opt:ref -subsystem:windows,5.1 $(LDFLAGS)
 LIBS = user32.lib usp10.lib gdi32.lib ole32.lib comctl32.lib $(LIBS)
 
 all : $(OBJ) emojikbd.exe
@@ -24,7 +27,7 @@ emojikbd.exe : \
 	$(OBJ)/emojikbd.res \
 	$(OBJ)/snippets.lib \
 	$(OBJ)/sqlite3.obj
-	link $(LFLAGS) -out:$@ $** $(LIBS)
+	$(LD) $(LDFLAGS) -out:$@ $** $(LIBS)
 
 $(OBJ)/snippets.lib : \
 	$(OBJ)/bvcstr.obj \
@@ -36,7 +39,7 @@ $(OBJ)/snippets.lib : \
 	$(OBJ)/w32ex.obj \
 	$(OBJ)/w32gdi.obj \
 	$(OBJ)/w32ui.obj
-	lib $(AFLAGS) -out:$@ $**
+	$(AR) $(AFLAGS) -out:$@ $**
 
 *.c : Makefile
 
