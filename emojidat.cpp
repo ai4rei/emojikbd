@@ -35,7 +35,6 @@ HRESULT Sqlite3ToHResult(int const nErrorCode)
     case SQLITE_ROW: return S_OK;//SQLITE_E_ROW
     case SQLITE_DONE: return S_FALSE;//SQLITE_E_DONE
     // error
-#ifdef SQLITE_E_ABORT
     case SQLITE_ABORT: return SQLITE_E_ABORT;
     case SQLITE_AUTH: return SQLITE_E_AUTH;
     case SQLITE_BUSY: return SQLITE_E_BUSY;
@@ -65,7 +64,6 @@ HRESULT Sqlite3ToHResult(int const nErrorCode)
     case SQLITE_WARNING: return SQLITE_E_WARNING;
     // unexpected & unknown
     case SQLITE_INTERNAL: return SQLITE_E_INTERNAL;
-#endif  /* SQLITE_E_ABORT */
     default:
         break;
     }
