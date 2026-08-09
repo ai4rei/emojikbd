@@ -1,6 +1,8 @@
 /**
     @brief  Shim to allow sqlite3 to build on MSVC 6.
 */
+#include <math.h>
+
 #ifndef INFINITY
 #define INFINITY HUGE_VAL
 #endif  /* INFINITY */
