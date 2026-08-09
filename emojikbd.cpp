@@ -339,7 +339,12 @@ protected:
                 {
                     if(EmptyClipboard())
                     {
-                        bSuccess = SetClipboardToText(pEmoji->GetCodePoints())!=FALSE;
+                        CHAR szCodePoints[16] = { 0 };
+
+                        WideCharToMultiByte(CP_ACP, 0, pEmoji->GetCodePoints(), -1, szCodePoints, __ARRAYSIZE(szCodePoints), "?", NULL);
+                        bSuccess = SetClipboardToTextW(pEmoji->GetCodePoints())!=FALSE
+                                && SetClipboardToTextA(szCodePoints)!=FALSE
+                                ;
                     }
 
                     CloseClipboard();
