@@ -15692,7 +15692,7 @@ SQLITE_PRIVATE void sqlite3HashClear(Hash*);
 # define float sqlite_int64
 # define fabs(X) ((X)<0?-(X):(X))
 # define sqlite3IsOverflow(X) 0
-# define INFINITY (9223372036854775807LL)
+# define INFINITY (INT64_C(9223372036854775807))
 # ifndef SQLITE_BIG_DBL
 #   define SQLITE_BIG_DBL (((sqlite3_int64)1)<<50)
 # endif
@@ -37113,12 +37113,12 @@ static int countLeadingZeros(u64 m){
   return __builtin_clzll(m);
 #else
   int n = 0;
-  if( m <= 0x00000000ffffffffULL) { n += 32; m <<= 32; }
-  if( m <= 0x0000ffffffffffffULL) { n += 16; m <<= 16; }
-  if( m <= 0x00ffffffffffffffULL) { n += 8;  m <<= 8;  }
-  if( m <= 0x0fffffffffffffffULL) { n += 4;  m <<= 4;  }
-  if( m <= 0x3fffffffffffffffULL) { n += 2;  m <<= 2;  }
-  if( m <= 0x7fffffffffffffffULL) { n += 1;            }
+  if( m <= UINT64_C(0x00000000ffffffff)) { n += 32; m <<= 32; }
+  if( m <= UINT64_C(0x0000ffffffffffff)) { n += 16; m <<= 16; }
+  if( m <= UINT64_C(0x00ffffffffffffff)) { n += 8;  m <<= 8;  }
+  if( m <= UINT64_C(0x0fffffffffffffff)) { n += 4;  m <<= 4;  }
+  if( m <= UINT64_C(0x3fffffffffffffff)) { n += 2;  m <<= 2;  }
+  if( m <= UINT64_C(0x7fffffffffffffff)) { n += 1;            }
   return n;
 #endif
 }
@@ -37788,13 +37788,13 @@ SQLITE_PRIVATE void sqlite3FpDecode(FpDecode *p, double r, int iRound, int mxRou
   memcpy(&v,&r,8);
   e = (v>>52)&0x7ff;
   if( e==0x7ff ){
-    p->isSpecial = 1 + (v!=0x7ff0000000000000LL);
+    p->isSpecial = 1 + (v!=INT64_C(0x7ff0000000000000));
     p->n = 0;
     p->iDP = 0;
     p->z = p->zBuf;
     return;
   }
-  v &= 0x000fffffffffffffULL;
+  v &= UINT64_C(0x000fffffffffffff);
   if( e==0 ){
     int nn = countLeadingZeros(v);
     v <<= nn;
@@ -37918,7 +37918,7 @@ SQLITE_PRIVATE int sqlite3GetUInt32(const char *z, u32 *pI){
   int i;
   for(i=0; sqlite3Isdigit(z[i]); i++){
     v = v*10 + z[i] - '0';
-    if( v>4294967296LL ){ *pI = 0; return 0; }
+    if( v>INT64_C(4294967296) ){ *pI = 0; return 0; }
   }
   if( i==0 || z[i]!=0 ){ *pI = 0; return 0; }
   *pI = (u32)v;
@@ -86358,7 +86358,7 @@ SQLITE_PRIVATE int sqlite3RealSameAsInt(double r1, sqlite3_int64 i){
   double r2 = (double)i;
   return r1==0.0
       || (memcmp(&r1, &r2, sizeof(r1))==0
-          && i >= -2251799813685248LL && i < 2251799813685248LL);
+          && i >= -INT64_C(2251799813685248) && i < INT64_C(2251799813685248));
 }
 
 /* Convert a floating point value to its closest integer.  Do so in
@@ -91918,7 +91918,7 @@ SQLITE_PRIVATE void sqlite3VdbeSerialGet(
       pMem->u.i = FOUR_BYTE_INT(buf);
 #ifdef __HP_cc
       /* Work around a sign-extension bug in the HP compiler for HP/UX */
-      if( buf[0]&0x80 ) pMem->u.i |= 0xffffffff80000000LL;
+      if( buf[0]&0x80 ) pMem->u.i |= INT64_C(0xffffffff80000000);
 #endif
       pMem->flags = MEM_Int;
       testcase( pMem->u.i<0 );
@@ -99830,11 +99830,11 @@ case OP_TypeCheck: {
             ** that will fit in 6 bytes, then change the type to MEM_IntReal
             ** so that we keep the high-resolution integer value but know that
             ** the type really wants to be REAL. */
-            testcase( pIn1->u.i==140737488355328LL );
-            testcase( pIn1->u.i==140737488355327LL );
-            testcase( pIn1->u.i==-140737488355328LL );
-            testcase( pIn1->u.i==-140737488355329LL );
-            if( pIn1->u.i<=140737488355327LL && pIn1->u.i>=-140737488355328LL){
+            testcase( pIn1->u.i==INT64_C(140737488355328) );
+            testcase( pIn1->u.i==INT64_C(140737488355327) );
+            testcase( pIn1->u.i==-INT64_C(140737488355328) );
+            testcase( pIn1->u.i==-INT64_C(140737488355329) );
+            if( pIn1->u.i<=INT64_C(140737488355327) && pIn1->u.i>=-INT64_C(140737488355328)){
               pIn1->flags |= MEM_IntReal;
               pIn1->flags &= ~MEM_Int;
             }else{
@@ -99893,11 +99893,11 @@ case OP_Affinity: {
       ** that will fit in 6 bytes, then change the type to MEM_IntReal
       ** so that we keep the high-resolution integer value but know that
       ** the type really wants to be REAL. */
-      testcase( pIn1->u.i==140737488355328LL );
-      testcase( pIn1->u.i==140737488355327LL );
-      testcase( pIn1->u.i==-140737488355328LL );
-      testcase( pIn1->u.i==-140737488355329LL );
-      if( pIn1->u.i<=140737488355327LL && pIn1->u.i>=-140737488355328LL ){
+      testcase( pIn1->u.i==INT64_C(140737488355328) );
+      testcase( pIn1->u.i==INT64_C(140737488355327) );
+      testcase( pIn1->u.i==-INT64_C(140737488355328) );
+      testcase( pIn1->u.i==-INT64_C(140737488355329) );
+      if( pIn1->u.i<=INT64_C(140737488355327) && pIn1->u.i>=-INT64_C(140737488355328) ){
         pIn1->flags |= MEM_IntReal;
         pIn1->flags &= ~MEM_Int;
       }else{
@@ -100079,8 +100079,8 @@ case OP_MakeRecord: {
       testcase( uu==127 );               testcase( uu==128 );
       testcase( uu==32767 );             testcase( uu==32768 );
       testcase( uu==8388607 );           testcase( uu==8388608 );
-      testcase( uu==2147483647 );        testcase( uu==2147483648LL );
-      testcase( uu==140737488355327LL ); testcase( uu==140737488355328LL );
+      testcase( uu==2147483647 );        testcase( uu==INT64_C(2147483648) );
+      testcase( uu==INT64_C(140737488355327) ); testcase( uu==INT64_C(140737488355328) );
       if( uu<=127 ){
         if( (i&1)==i && p->minWriteFileFormat>=4 ){
           pRec->uTemp = 8+(u32)uu;
@@ -100097,7 +100097,7 @@ case OP_MakeRecord: {
       }else if( uu<=2147483647 ){
         nData += 4;
         pRec->uTemp = 4;
-      }else if( uu<=140737488355327LL ){
+      }else if( uu<=INT64_C(140737488355327) ){
         nData += 6;
         pRec->uTemp = 5;
       }else{
@@ -135688,7 +135688,7 @@ static void kahanBabuskaNeumaierStep(
 ** Add a (possibly large) integer to the running sum.
 */
 static void kahanBabuskaNeumaierStepInt64(volatile SumCtx *pSum, i64 iVal){
-  if( iVal<=-4503599627370496LL || iVal>=+4503599627370496LL ){
+  if( iVal<=-INT64_C(4503599627370496) || iVal>=+INT64_C(4503599627370496) ){
     i64 iBig, iSm;
     iSm = iVal % 16384;
     iBig = iVal - iSm;
@@ -135706,7 +135706,7 @@ static void kahanBabuskaNeumaierInit(
   volatile SumCtx *p,
   i64 iVal
 ){
-  if( iVal<=-4503599627370496LL || iVal>=+4503599627370496LL ){
+  if( iVal<=-INT64_C(4503599627370496) || iVal>=+INT64_C(4503599627370496) ){
     i64 iSm = iVal % 16384;
     p->rSum = (double)(iVal - iSm);
     p->rErr = (double)iSm;
@@ -224984,9 +224984,9 @@ static void icuCaseFunc16(sqlite3_context *p, int nArg, sqlite3_value **apArg){
     zOutput = zNew;
     status = U_ZERO_ERROR;
     if( bToUpper ){
-      nOut = 2LL*u_strToUpper(zOutput,nOut/2,zInput,nInput/2,zLocale,&status);
+      nOut = INT64_C(2)*u_strToUpper(zOutput,nOut/2,zInput,nInput/2,zLocale,&status);
     }else{
-      nOut = 2LL*u_strToLower(zOutput,nOut/2,zInput,nInput/2,zLocale,&status);
+      nOut = INT64_C(2)*u_strToLower(zOutput,nOut/2,zInput,nInput/2,zLocale,&status);
     }
 
     if( U_SUCCESS(status) ){
