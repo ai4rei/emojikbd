@@ -29,7 +29,7 @@ LDFLAGS = -subsystem:windows,4.10 $(LDFLAGS)
 !ENDIF
 LDFLAGS = -nologo -opt:ref $(LDFLAGS)
 !IFNDEF WIN64
-LIBS = -nod:kernel32.lib -nod:user32.lib -nod:gdi32.lib unicows.lib$(LIBS)
+LIBS = -nod:kernel32.lib -nod:user32.lib -nod:gdi32.lib 3rd/unicows/unicows.lib$(LIBS)
 !ENDIF
 LIBS = $(LIBS) usp10.lib ole32.lib comctl32.lib kernel32.lib user32.lib gdi32.lib
 
@@ -51,6 +51,7 @@ emojikbd.exe : \
 	$(LD) $(LDFLAGS) -out:$@ $** $(LIBS)
 
 $(OBJ)/snippets.lib : \
+	$(OBJ)/_scookie.obj \
 	$(OBJ)/bvcstr.obj \
 	$(OBJ)/bvfont.obj \
 	$(OBJ)/bvwide.obj \
