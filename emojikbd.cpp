@@ -466,6 +466,7 @@ protected:
 
         if(FAILED(GetEmojiDatabaseData(&m_pData)))
         {
+            MessageBox(NULL, _T("Failed to load emoji data. Exiting..."), _T("Fatal Error"), MB_ICONSTOP|MB_OK);
             return FALSE;
         }
 
