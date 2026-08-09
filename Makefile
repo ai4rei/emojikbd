@@ -19,7 +19,7 @@ RCFLAGS = -I$(SNIPPETS) $(RCFLAGS)
 RCFLAGS = -nologo $(RCFLAGS)
 !ENDIF
 !IF [$(CC) -nologo -Zs iswin64.c > NUL]==0
-LDFLAGS = -subsystem:windows,5.1 $(LDFLAGS)
+LDFLAGS = -subsystem:windows,5.2 $(LDFLAGS)
 !ELSE
 LDFLAGS = -subsystem:windows,4.10 -nodefaultlib:kernel32.lib unicows.lib
 !ENDIF
