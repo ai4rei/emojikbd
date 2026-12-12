@@ -1,6 +1,7 @@
 
 OBJ = obj
 OBJ_EXT = .obj
+NEWAPIS = ../newapis
 SNIPPETS = ../snippets
 
 AR = lib
@@ -17,7 +18,7 @@ DEFINES = \
 	-DSQLITE_CUSTOM_INCLUDE=../../sqlt3shm.h \
 	-DSQLITE_WIN32_NO_OVERLAPPED \
 	-DUNICODE
-CFLAGS = -nologo @$(SNIPPETS)/build-release-default.build -MT -I$(SNIPPETS) -Fo$(OBJ)/ $(DEFINES) $(CFLAGS)
+CFLAGS = -nologo @$(SNIPPETS)/build-release-default.build -MT -I$(NEWAPIS) -I$(SNIPPETS) -Fo$(OBJ)/ $(DEFINES) $(CFLAGS)
 CPPFLAGS = $(CFLAGS) -EHsc $(CPPFLAGS)
 RCFLAGS = -I$(SNIPPETS) $(RCFLAGS)
 !IF [$(RC) -nologo -? > NUL]==0

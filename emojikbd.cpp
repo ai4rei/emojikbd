@@ -9,6 +9,11 @@
 #include <windowsx.h>
 #include <usp10.h>
 
+#define COMPILE_NEWAPIS_STUBS
+#define WANT_ADDFONTRESOURCEEX_WRAPPER
+#define WANT_REMOVEFONTRESOURCEEX_WRAPPER
+#include <newapisb.h>
+
 #include <btypes.h>
 #include <bvcstr.h>
 #include <bvfont.h>
