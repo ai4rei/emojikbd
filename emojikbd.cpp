@@ -16,9 +16,9 @@
 #include <memtaf.h>
 #include <rc_const.h>
 #include <w32co.h>
-#include <w32coinit.hpp>
 #include <w32ex.h>
 #include <w32gdi.h>
+#include <w32oleinit.hpp>
 #include <w32ui.h>
 #include <w32wnd.hpp>
 
@@ -30,7 +30,7 @@
 
 class CEmojiKeyboard
     : public CWindowUI
-    , public CCoInitialize
+    , public COleInitialize
 {
 private:
     typedef CEmojiKeyboard CSelf;
