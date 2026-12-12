@@ -12,7 +12,7 @@ Emoji are rendered monochrome, color support is not considered at the moment (be
 ## System Requirements
 
 - Windows 98 (with IE5+) or Windows 2000 or newer (32-bit, ix86), Windows XP Professional x64 Edition or newer (64-bit, amd64)
-- Font: *Segoe UI Symbol*, *Segoe UI Emoji* or *Noto Emoji*
+- Font: *Segoe UI Symbol*, *Segoe UI Emoji*, *Noto Emoji* or *OpenMoji*
 
 ## Installation
 
@@ -22,7 +22,7 @@ The release package should work out of the box, but few things may need adjustme
 
 Up-to-date Windows 7 and later contain *Segoe UI Symbol* font that provides (some) native Emoji support.
 
-For Windows 7 and *older* it's also possible and recommended to use the [*Noto Emoji* font](https://fonts.google.com/noto/specimen/Noto+Emoji), either installed in the system, or as `NotoEmoji-Regular.ttf` file next to the emoji keyboard executable.
+For Windows 7 and *older* it's also possible and recommended to use the [*Noto Emoji* font](https://fonts.google.com/noto/specimen/Noto+Emoji) or [*OpenMoji* font](https://github.com/hfg-gmuend/openmoji), either installed in the system, or in case of *Noto Emoji* as a `NotoEmoji-Regular.ttf` file next to the emoji keyboard executable.
 
 ### Emoji Data
 

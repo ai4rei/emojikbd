@@ -343,7 +343,7 @@ protected:
 
                         WideCharToMultiByte(CP_ACP, 0, pEmoji->GetCodePoints(), -1, szCodePoints, __ARRAYSIZE(szCodePoints), "?", NULL);
                         bSuccess = SetClipboardToTextW(pEmoji->GetCodePoints())!=FALSE
-                                && SetClipboardToTextA(szCodePoints)!=FALSE
+                                && SetClipboardToTextA(szCodePoints)!=FALSE  // HACK: Some Unicode consumers on Win9x (such as IE6) need this for paste to work
                                 ;
                     }
 
@@ -452,6 +452,7 @@ protected:
         LPCTSTR const static s_alpszEmojiFonts[] =
         {
             _T("Noto Emoji"),
+            _T("OpenMoji"),
             _T("Segoe UI Emoji"),
             _T("Segoe UI Symbol"),
         };
