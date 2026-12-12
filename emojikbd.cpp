@@ -84,7 +84,7 @@ protected:
 
     INT GetSystemMetricsForDpiDL(INT const nIndex, INT const nDPI) const
     {
-        if(nDPI)
+        if(nDPI==0)
         {
             return GetSystemMetrics(nIndex);
         }
